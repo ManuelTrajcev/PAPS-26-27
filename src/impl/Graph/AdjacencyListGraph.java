@@ -157,6 +157,34 @@ public class AdjacencyListGraph<T> {
 		visited.remove(vertex);
 	}
 
+	// DFS utility function used for topological sorting
+	private void topologicalSortUtil(T vertex, Set<T> visited, Stack<T> stack) {
+		visited.add(vertex);
+		for (T neighbor : getNeighbors(vertex)) {
+			if (!visited.contains(neighbor)) {
+				topologicalSortUtil(neighbor, visited, stack);
+			}
+		}
+		stack.push(vertex);
+	}
+
+	public List<T> topologicalSort() {
+		Stack<T> stack = new Stack<>();
+		Set<T> visited = new HashSet<>();
+
+		for (T vertex : adjacencyList.keySet()) {
+			if (!visited.contains(vertex)) {
+				topologicalSortUtil(vertex, visited, stack);
+			}
+		}
+
+		List<T> order = new ArrayList<>();
+		while (!stack.isEmpty()) {
+			order.add(stack.pop());
+		}
+		return order;
+	}
+
 
 	public void findPath(T startVertex, T endVertex) {
 		Set<T> visited = new HashSet<>();
